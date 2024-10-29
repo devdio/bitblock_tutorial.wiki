@@ -46,5 +46,13 @@ board.connect() 반환값이 `True`이면 연결 성공, `False`이면 주소를
 display.color("#00FF00")
 display.color([0, 255, 0])
 ```
-  
+- 코드 
+```python
+from bitblock import *
 
+address = '48:27:E2:38:39:81'
+board = Bitblock(address)
+print(board.connect())
+
+board.display.color('#00FF00')
+```
