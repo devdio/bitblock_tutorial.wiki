@@ -5,7 +5,8 @@
 pip install pyBitblock
 ```
 ## BLE 장치 검색
-비트블록을 연결하기 위해서는 비트블록의 BLE주소를 알아야 한다. 주변의 BLE 장치를 검색해서 주소를 알 수 있다.
+비트블록을 연결하기 위해서는 비트블록의 BLE주소를 알아야 한다. 주변의 BLE 장치를 검색해서 주소를 알 수 있다.  
+- 코드
 ```python
 from bitblock import *
 
@@ -27,7 +28,7 @@ name(None), address(76:83:52:22:DA:12), rssi(-96)
   
 ## 보드와 연결
 bitblock 라이브러리를 import한 후 보드를 연결한다.  
-
+- 코드 
 ```python
 from bitblock import *
 
