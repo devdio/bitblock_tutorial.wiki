@@ -57,3 +57,24 @@ print(board.connect())
 
 board.display.color('#00FF00')
 ```
+### 심볼 표시
+디스플레이에 간단한 심볼을 표시한다.
+```
+symbol = [0b11110, 0b10101,0b10101,0b10101,0b10101]
+board.display.symbol(symbol, '#00FF00')
+```  
+심볼은 5개의 요소로 구성되고, 하나의 요소는 한 행의 LED를 표시한다. `1`은 LED를 `On`하고 `0`은 LED를 `Off`한다. 각 요소의 `0b`는 파이썬의 이진수 표기법을 나타낸다.
+- 코드
+```python
+from bitblock import *
+
+address = '48:27:E2:38:39:81'
+board = Bitblock(address)
+print(board.connect())
+
+symbol = [0b11110, 0b10101,0b10101,0b10101,0b10101]
+board.display.symbol(symbol, '#00FF00')
+```
+
+
+
