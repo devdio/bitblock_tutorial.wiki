@@ -39,13 +39,13 @@ ret = board.connect()
 board.connect() 반환값이 `True`이면 연결 성공, `False`이면 주소를 가진 BLE를 찾지 못했거나 연결 실패이다.  
 
 ## Display 기능
-비트블록의 매트릭스LED(Matrix LED)를 `Display`라고한다.
+비트블록의 매트릭스LED(Matrix LED)를 `Display`라고한다. 디스플레이에 관련된 함수는 `board.display` 에 포함되어 있다.
 
 ### 컬러 변경  
 ```python
-display.color("#00FF00")    # 문자열
-display.color([0, 255, 0])  # 리스트
-display.color((0, 255, 0))  # 튜플
+board.display.color("#00FF00")    # 문자열
+board.display.color([0, 255, 0])  # 리스트
+board.display.color((0, 255, 0))  # 튜플
 ```
 - 코드 
 ```python
