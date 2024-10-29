@@ -76,5 +76,24 @@ symbol = [0b11110, 0b10101,0b10101,0b10101,0b10101]
 board.display.symbol(symbol, '#00FF00')
 ```
 
+# 디스플레이 지우기
+디스플레이의 모든 LED를 Off시켜서 지운다.
+```
+board.display.clear()
+```
+- 코드
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+for i in range(5):
+    board.display.color('#00FF00')
+    wait(500)    # 500ms 기다리기  
+    board.display.clear()
+    wait(500)
+```
+0.5초마다 초록불로 On/Off 하는 코드이다. wait()함수는 밀리초 단위로 설정할 수 있다. 
 
 
