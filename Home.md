@@ -28,3 +28,10 @@ name(None), address(76:83:52:22:DA:12), rssi(-96)
 ## Display 기능
 비트블록의 매트릭스LED(Matrix LED)를 `Display`라고한다.
 
+### 컬러 변경  
+```python
+display.color("'#00FF00'")
+display.color([0, 255, 0])
+```
+
+
