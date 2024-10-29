@@ -24,3 +24,7 @@ name(None), address(48:9D:5A:ED:A5:29), rssi(-94)
 name(None), address(1D:D2:AD:3E:30:93), rssi(-94)
 name(None), address(76:83:52:22:DA:12), rssi(-96)
 ```
+  
+## Display 기능
+비트블록의 매트릭스LED(Matrix LED)를 `Display`라고한다.
+
