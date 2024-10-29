@@ -25,13 +25,25 @@ name(None), address(1D:D2:AD:3E:30:93), rssi(-94)
 name(None), address(76:83:52:22:DA:12), rssi(-96)
 ```
   
+## 보드와 연결
+bitblock 라이브러리를 import한 후 보드를 연결한다.  
+  
+```python
+from bitblock import *
+
+address = '48:27:E2:38:39:81'
+board = Bitblock(address)
+board.connect()
+```
+
+
 ## Display 기능
 비트블록의 매트릭스LED(Matrix LED)를 `Display`라고한다.
 
 ### 컬러 변경  
 ```python
-display.color("'#00FF00'")
+display.color("#00FF00")
 display.color([0, 255, 0])
 ```
-
+  
 
