@@ -43,9 +43,9 @@ board.connect() 반환값이 `True`이면 연결 성공, `False`이면 주소를
 
 ### 컬러 변경  
 ```python
-display.color("#00FF00")
-display.color([0, 255, 0])
-display.color((0, 255, 0))
+display.color("#00FF00")    # 문자열
+display.color([0, 255, 0])  # 리스트
+display.color((0, 255, 0))  # 튜플
 ```
 - 코드 
 ```python
