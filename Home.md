@@ -27,15 +27,15 @@ name(None), address(76:83:52:22:DA:12), rssi(-96)
   
 ## 보드와 연결
 bitblock 라이브러리를 import한 후 보드를 연결한다.  
-  
+
 ```python
 from bitblock import *
 
 address = '48:27:E2:38:39:81'
 board = Bitblock(address)
-board.connect()
+ret = board.connect()
 ```
-
+board.connect() 반환값이 `True`이면 연결 성공, `False`이면 주소를 가진 BLE를 찾지 못했거나 연결 실패이다.  
 
 ## Display 기능
 비트블록의 매트릭스LED(Matrix LED)를 `Display`라고한다.
