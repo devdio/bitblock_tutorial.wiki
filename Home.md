@@ -114,4 +114,18 @@ board.connect()
 symbol = 0b11111
 board.display.row(1, symbol, '#00FF00')
 ```
+- 예제  
+  
+한 행씩 반복해서 표시하는 코드를 아래와 같이 작성할 수 있다.
+```python
+from bitblock import *
 
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+for i in range(5):
+    for j in range(5):
+        board.display.clear()                       # 이전 줄을 끕니다.
+        board.display.row(j, 0b11111, '#00FF00')     # i번째 줄을 표시합니다.
+        wait(500)  # 각 줄을 0.5초 동안 표시합니다.
+```
