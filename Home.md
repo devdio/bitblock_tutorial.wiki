@@ -11,3 +11,14 @@ from bitblock import *
 
 ble_list()
 ```
+- 결과
+```bash
+name(BitBlock MINI), address(48:27:E2:38:39:81), rssi(-56)
+name(None), address(1F:58:88:6B:72:78), rssi(-58)
+name(None), address(53:2B:B3:60:68:6C), rssi(-68)
+name(TY), address(84:E3:42:B1:D2:46), rssi(-80)
+name(None), address(50:9D:FD:2D:0B:5F), rssi(-90)
+name(None), address(48:9D:5A:ED:A5:29), rssi(-94)
+name(None), address(1D:D2:AD:3E:30:93), rssi(-94)
+name(None), address(76:83:52:22:DA:12), rssi(-96)
+```
