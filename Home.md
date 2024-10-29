@@ -12,6 +12,8 @@ from bitblock import *
 ble_list()
 ```
 - 결과
+검색된 결과는 rssi의 내림차순으로 표시된다. 보통 가장 위에 표시되는 `BitBlock MINI`의 `address`가 가장 가까이에 있는 비트블록일 가능성이 크다.  
+  
 ```bash
 name(BitBlock MINI), address(48:27:E2:38:39:81), rssi(-56)
 name(None), address(1F:58:88:6B:72:78), rssi(-58)
