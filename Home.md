@@ -98,3 +98,20 @@ for i in range(5):
 
 ### 한 줄 켜기 
 디스플레이의 한 행을 설정한 패턴을 표시한다. 
+
+```python
+symbol = 0b11111
+board.display.row(1, symbol, '#00FF00')
+```
+2진수로 표시된 심볼을 디스플레이의 1번째 라인에 초록색으로 표시한다.  디스플레이는 0행부터 시작된다.
+- 코드 
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+symbol = 0b11111
+board.display.row(1, symbol, '#00FF00')
+```
+
