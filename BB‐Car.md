@@ -7,3 +7,129 @@
 ```python
 rccar = board.rccar_init()
 ``` 
+반환되는 `rccar`는 BB-Car모듈을 동작시킬 수 있는 기능을 가지고 있다.
+
+## 앞으로  이동
+설정된 속도로 RCCar를 앞으로 이동시킨다. 이 함수를 실행하면 자동으로 멈추지는 않는다.  RCCar를 멈추기 위해서는 `stop()`함수를 사용한다.
+```python
+rccar.move_forward(100)
+```
+
+- 코드 
+```python 
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+rccar.move_forward(100)
+wait(1000)
+rccar.stop()
+``` 
+앞으로 이동한 1초 후에 멈춘다.
+
+## 뒤로  이동
+```python
+rccar.move_backward(100)
+```
+
+- 코드
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+rccar.move_backward(100)
+wait(1000)
+rccar.stop()
+```
+
+## 왼쪽 돌기
+RC-Car를 왼쪽으로 돌게하기 위해서는 왼쪽 바퀴의 속도가 오른쪽 바퀴의 속도보다 느려야 한다. 
+```python
+rccar.turn_left(100)
+```
+왼쪽돌기에서 설정된 속도는 오른쪽 바퀴의 속도이며, 왼쪽 바퀴의 속도는 오른쪽 바퀴의 50%로 자동 설정된다.
+
+- 코드
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+rccar.turn_left(100)
+wait(3000)
+rccar.stop()
+```
+
+## 오른쪽 돌기
+RC-Car를 오른쪽으로 돌게하기 위해서는 오른쪽 바퀴의 속도가 왼쪽 바퀴의 속도보다 느려야 한다. 
+```python
+rccar.turn_right(100)
+```
+- 코드
+
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+rccar.turn_right(100)
+wait(3000)
+rccar.stop()
+```
+
+## 왼쪽으로 제자리 돌기 
+왼쪽으로 제자리 돌기 위해서는 같은 속도로 왼쪽과 오른쪽 바퀴의 회전을 반대로 해야한다.  
+  
+```python 
+rccar.pivot_left(100)
+```
+설정된 속도로 왼쪽 바퀴는 역회전, 오른쪽 바퀴는 정회전으로 제자리 돌기를 한다.
+
+- 코드 
+
+```python 
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+rccar.pivot_left(100)
+wait(3000)
+rccar.stop()
+```
+## 오른쪽으로 제자리 돌기 
+오른쪽으로 제자리 돌기 위해서는 같은 속도로 왼쪽과 오른쪽 바퀴의 회전을 반대로 해야한다.
+```python
+rccar.pivot_right(100)
+```  
+설정된 속도로 오른쪽 바퀴는 역회전, 왼쪽 바퀴는 정회전으로 제자리 돌기를 한다.
+
+- 코드  
+
+```python 
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+rccar = board.rccar_init()
+
+rccar.pivot_right(100)
+wait(3000)
+rccar.stop()
+```
+
