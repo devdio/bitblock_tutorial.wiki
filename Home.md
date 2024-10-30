@@ -24,6 +24,7 @@ pip install nest_asyncio
 ```python
 from bitblock import *
 
+# 쥬피터노트북에서는 아래의 코드가 필요하다.
 import nest_asyncio
 nest_asyncio.apply()
 ```
