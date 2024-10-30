@@ -133,3 +133,57 @@ wait(3000)
 rccar.stop()
 ```
 
+## 좌우 바퀴의 속도와 방향을 설정해서 동작
+```python
+rccar.wheels(-100, 100)
+```
+wheels(left, right) 함수는 좌우 바퀴의 속도와 방향을 설정해서 RCCar를 디테일하게 조정할 수 있다.  속도값이 `음수`이면 역회전을 의미한다. 
+
+- 코드  
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+rccar.wheels(-100, 100)
+wait(1000)
+rccar.stop()
+```
+
+## 라인 센서
+RC-Car에는 3개의 라인센서가 있다. 라인센서의 값을 튜플(tuple)로 반환한다.  
+
+```python
+state = rccar.line() 
+```
+
+- 코드 
+```python 
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+state = rccar.line() 
+print(state)
+```
+- 결과
+
+```
+(61, 584, 59)
+```
+튜플의 반환값은 (left, center, right) 의 형태이다. 값은 현재 라인센서에서 측정한 값이다. 검은색 라인에 있을때 큰값, 흰색에 있을때는 작은 값을 가진다.
+
+> RC-Car 1.x 버전
+> P0, P3 포트 
+> RC-Car 2.x 버전
+> P3, P4 포트 
+
+
+
+
