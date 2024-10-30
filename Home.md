@@ -129,3 +129,101 @@ for i in range(5):
         board.display.row(j, 0b11111, '#00FF00')     # i번째 줄을 표시합니다.
         wait(500)  # 각 줄을 0.5초 동안 표시합니다.
 ```
+
+### 알파벳, 숫자 표시
+```python
+board.display.char(SYMBOL.CHAR_A, '#FF0000')
+board.display.num(SYMBOL.NUM_3, '#FF00FF')
+```
+디스플레이에 설정 색상으로 알파벳과 숫자를 표시합니다. 알파벳은 `SYMBOL.CHAR_A` ~ `SYMBOL.CHAR_Z`, 숫자는 `SYMBOL.NUM_0` ~ `SYMBOL.NUM_9`까지 표시할 수 있다.
+
+- 코드
+```python 
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+for i in range(5):
+    board.display.char(SYMBOL.CHAR_A, '#FF0000')
+    wait(500)
+    board.display.num(SYMBOL.NUM_3, '#FF00FF')
+    wait(500)
+```
+
+### LED 개별 표시
+```python
+board.display.xy(2, 2, '#ffFF00')
+```
+디스플레이는 5x5 매트릭스 LED이므로 특정 위치의 LED를 설정 색상으로 표시한다. `X`,`Y 좌표`는 `0 ~ 4` 까지 지정할 수 있다.
+
+- 코드 
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+for i in range(5):
+    board.display.xy(2, 2, '#00FF00')
+    wait(500)
+    board.display.xy(2, 2, '#000000')
+    wait(500)
+```
+(2, 2)위치의 LED를 깜박거리는 코드이다.
+
+### 효과 표시
+디스플레이에 설정한 효과를 표시한다. 효과는 `0 ~ 2`까지 설정할 수 있다.
+```python
+board.display.effect(2)
+```
+- 코드
+
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+for i in range(2):
+    board.display.effect(i)
+    wait(1000)
+```
+
+## 소리 내기 
+### 삐 소리 내기
+보드의 뒷면에 부착된 부저에서 짧은 `삐`소리를 낸다.
+```python
+board.beep()
+```
+
+- 코드
+```python 
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+for i in range(10):
+    board.beep()
+    wait(200)
+```
+
+### 특정 음계
+특정 음계를 설정한 시간만큼 소리를 낸다.
+```python
+board.note(NOTE.C4, 500)
+```
+
+- 코드
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+notes = [NOTE.C4, NOTE.D4, NOTE.E4, NOTE.F4, NOTE.G4, NOTE.A4]
+for i in range(len(notes)):
+    board.note(notes[i], 500)
+```
+
