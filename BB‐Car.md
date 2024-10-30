@@ -179,11 +179,73 @@ print(state)
 ```
 튜플의 반환값은 (left, center, right) 의 형태이다. 값은 현재 라인센서에서 측정한 값이다. 검은색 라인에 있을때 큰값, 흰색에 있을때는 작은 값을 가진다.
 
+## 거리센서
+RC-Car는 거리센서로 초음파 센서를 사용해서 거리를 측정한다. 반환값은 cm 단위이다. 
+```
+value = rccar.distance()
+```
+- 코드
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+value = rccar.distance()
+print(value)
+```
+- 결과
+```
+89
+```
+
+## RC-Car의 포트 
+RC-Car의 버전에 따라서 RC-Car 뒷쪽의 포트 번호가 다르다. 이 점에 주의하자!  
+>
 > RC-Car 1.x 버전  
-> P0, P3 포트   
+> P0, P3 포트 (P0:입력만 가능, P3:입출력 가능)   
+>  
 > RC-Car 2.x 버전  
-> P3, P4 포트   
+> P3, P4 포트 (P3:입출력 가능, P3:입출력 가능)   
+>  
 
+### 서보 모터 
+RC-Car의 포트이지만, 비트블록 메인보드의 P3에 연결되어 있어, board.servo()로 서보모터를 동작시킬수 있다.
+```
+board.servo(PIN.P3, 0)
+```
+- 코드
+```python 
+from bitblock import *
 
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
 
+rccar = board.rccar_init()
+
+for i in range(10):
+    board.servo(PIN.P3, 0)
+    wait(500)
+    board.servo(PIN.P3, 180)
+    wait(500)
+```
+
+### 입력 포트 
+P3포트에 입력 센서를 연결해서 사용할 수 있다.
+
+- 코드 
+```python
+from bitblock import *
+
+board = Bitblock('48:27:E2:38:39:81')
+board.connect()
+
+rccar = board.rccar_init()
+
+for i in range(10):
+    print(board.analog_read(PIN.P3))
+    wait(500)
+```
 
