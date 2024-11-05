@@ -34,27 +34,25 @@ for i in range(10):
 ```
 
 ## 쥬피터 노트북에서 실행 
-코랩이나 클라우드 환경의 쥬피터 노트북에서는 실행할 수 없다. 로컬PC에서 쥬피터노트북의 환경을 만들어서 실행하는 경우 아래와 같은 방법으로 실행할 수 있다. 모든 기능을 사용할 수 있을지에 대해서는 좀 더 테스트가 필요하다. 
+코랩이나 클라우드 환경의 쥬피터 노트북에서는 실행할 수 없다. 로컬PC의 쥬피터노트북의 환경에서 실행하는 경우 아래와 같은 방법으로 실행할 수 있지만, 모든 기능이 완벽히 동작하는 것을 보증할 수 없다.
 
-1. `nest_asyncio` 라이브러리 설치 
+1. 라이브러리 설치 
 ```python
-pip install pyblebb 
-pip install nest_asyncio
+!pip install pyblebb 
 ```
 2. 쥬피터 노트북에서 다음과 같이 실행한다.
 - 라이브러리 임포트  
 ```python
 from bitblock import *
-
-# 쥬피터노트북에서는 아래의 코드가 필요하다.
-import nest_asyncio
-nest_asyncio.apply()
 ```
+- 비트블록 보드와 연결
 ```python
 address = '39:81'
 board = Bitblock(address)
 ret = board.connect()
 
+- 실행 코드 
+```python
 rccar = board.rccar_init()
 
 for i in range(10):
