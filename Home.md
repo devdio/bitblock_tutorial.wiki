@@ -20,8 +20,8 @@ from bitblock import *
 # MAC 주소가 "48:27:E2:38:39:81" 의 경우 
 # "39:81"만 입력하거나,  
 # "48:27:E2:38:39:81" 전체를 입력 가능) 
-address = '39:81' 
 # address = '48:27:E2:38:39:81
+address = '39:81' 
 
 board = Bitblock(address)
 ret = board.connect()
